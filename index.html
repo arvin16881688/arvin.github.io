@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arvin — 攝影師 · 影像創作</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Serif+TC:wght@300;400&family=DM+Mono:wght@300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0e0e0e;
+      --white: #f5f2ee;
+      --cream: #ede8e1;
+      --gray: #9a9589;
+      --dark-gray: #3a3631;
+      --accent: #c8b89a;
+      --serif: 'Cormorant Garamond', 'Noto Serif TC', serif;
+      --mono: 'DM Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--serif);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 4vw;
+      mix-blend-mode: normal;
+      background: linear-gradient(to bottom, rgba(14,14,14,0.8) 0%, transparent 100%);
+    }
+
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      color: var(--accent);
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--gray);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 4vw 8vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 70% 40%, rgba(200,184,154,0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 20% 70%, rgba(200,184,154,0.04) 0%, transparent 50%);
+    }
+
+    .hero-grid-line {
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 50%;
+      width: 0.5px;
+      background: linear-gradient(to bottom, transparent 0%, rgba(200,184,154,0.15) 30%, rgba(200,184,154,0.15) 70%, transparent 100%);
+    }
+
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 1s 0.3s forwards;
+    }
+
+    h1 {
+      font-size: clamp(4rem, 12vw, 11rem);
+      font-weight: 300;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.1em;
+      opacity: 0;
+      animation: fadeUp 1.2s 0.5s forwards;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      color: var(--gray);
+      font-style: italic;
+      margin-top: 2rem;
+      max-width: 40ch;
+      opacity: 0;
+      animation: fadeUp 1s 0.9s forwards;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      right: 4vw;
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      color: var(--gray);
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+      opacity: 0;
+      animation: fadeIn 1s 1.5s forwards;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      padding: 15vh 4vw;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8vw;
+      align-items: center;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .about-label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    .about-text h2 {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 300;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-text p {
+      font-size: 1.05rem;
+      color: var(--gray);
+      line-height: 2;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-frame {
+      width: 100%;
+      aspect-ratio: 3/4;
+      border: 0.5px solid rgba(200,184,154,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: rgba(200,184,154,0.03);
+    }
+
+    .about-frame::before {
+      content: '';
+      position: absolute;
+      top: 1rem; left: 1rem; right: 1rem; bottom: 1rem;
+      border: 0.5px solid rgba(200,184,154,0.1);
+    }
+
+    .about-placeholder {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: rgba(200,184,154,0.3);
+      text-transform: uppercase;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .about-placeholder span {
+      display: block;
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      opacity: 0.4;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      margin-top: 3rem;
+    }
+
+    .stat {
+      padding: 1.5rem;
+      border: 0.5px solid rgba(200,184,154,0.1);
+    }
+
+    .stat-num {
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--gray);
+      text-transform: uppercase;
+      margin-top: 0.5rem;
+    }
+
+    /* ── WORKS ── */
+    #works {
+      padding: 10vh 4vw;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 4rem;
+      border-bottom: 0.5px solid rgba(200,184,154,0.15);
+      padding-bottom: 2rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 300;
+    }
+
+    .section-header .section-label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.5rem;
+    }
+
+    .work-item {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .work-item:nth-child(1) { grid-column: span 7; }
+    .work-item:nth-child(2) { grid-column: span 5; }
+    .work-item:nth-child(3) { grid-column: span 4; }
+    .work-item:nth-child(4) { grid-column: span 8; }
+    .work-item:nth-child(5) { grid-column: span 6; }
+    .work-item:nth-child(6) { grid-column: span 6; }
+
+    .work-thumb {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: var(--dark-gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      overflow: hidden;
+      border: 0.5px solid rgba(200,184,154,0.08);
+    }
+
+    .work-item:nth-child(1) .work-thumb,
+    .work-item:nth-child(4) .work-thumb { aspect-ratio: 16/10; }
+
+    .work-thumb-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: opacity 0.4s;
+    }
+
+    /* Decorative photo placeholders using CSS */
+    .work-item:nth-child(1) .work-thumb-inner { background: linear-gradient(135deg, #1a1510 0%, #2d2318 40%, #3d3020 60%, #1f1a12 100%); }
+    .work-item:nth-child(2) .work-thumb-inner { background: linear-gradient(160deg, #0f1520 0%, #1a2535 50%, #0d1118 100%); }
+    .work-item:nth-child(3) .work-thumb-inner { background: linear-gradient(120deg, #251510 0%, #3a2015 60%, #1a0f0a 100%); }
+    .work-item:nth-child(4) .work-thumb-inner { background: linear-gradient(145deg, #101510 0%, #1e2b1a 50%, #0d150d 100%); }
+    .work-item:nth-child(5) .work-thumb-inner { background: linear-gradient(155deg, #15101a 0%, #25183a 50%, #100d15 100%); }
+    .work-item:nth-child(6) .work-thumb-inner { background: linear-gradient(130deg, #151510 0%, #28281a 50%, #101008 100%); }
+
+    .work-thumb-placeholder {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: rgba(200,184,154,0.25);
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .work-item:hover .work-thumb { transform: scale(1.03); }
+
+    .work-meta {
+      padding: 1rem 0 0;
+    }
+
+    .work-title {
+      font-size: 1rem;
+      font-weight: 300;
+      letter-spacing: 0.03em;
+    }
+
+    .work-cat {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: var(--gray);
+      text-transform: uppercase;
+      margin-top: 0.25rem;
+    }
+
+    /* ── SERVICES ── */
+    #services {
+      padding: 15vh 4vw;
+      background: rgba(200,184,154,0.03);
+      border-top: 0.5px solid rgba(200,184,154,0.1);
+      border-bottom: 0.5px solid rgba(200,184,154,0.1);
+    }
+
+    .services-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      margin-top: 4rem;
+    }
+
+    .service-item {
+      padding: 3rem 3rem 3rem 0;
+      border-right: 0.5px solid rgba(200,184,154,0.1);
+      padding-right: 3rem;
+    }
+
+    .service-item:last-child { border-right: none; padding-right: 0; padding-left: 3rem; }
+    .service-item:nth-child(2) { padding-left: 3rem; }
+
+    .service-num {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      margin-bottom: 2rem;
+    }
+
+    .service-name {
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 300;
+      margin-bottom: 1rem;
+    }
+
+    .service-desc {
+      font-size: 0.9rem;
+      color: var(--gray);
+      line-height: 1.9;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      padding: 15vh 4vw;
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8vw;
+      align-items: center;
+    }
+
+    .contact-left h2 {
+      font-size: clamp(3rem, 6vw, 5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 2rem;
+    }
+
+    .contact-left h2 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .contact-left p {
+      font-size: 1rem;
+      color: var(--gray);
+      line-height: 2;
+      max-width: 38ch;
+    }
+
+    .contact-right {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .contact-item {
+      padding: 2rem 0;
+      border-bottom: 0.5px solid rgba(200,184,154,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .contact-item:first-child {
+      border-top: 0.5px solid rgba(200,184,154,0.1);
+    }
+
+    .contact-label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      color: var(--gray);
+      text-transform: uppercase;
+    }
+
+    .contact-value {
+      font-size: 1rem;
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .contact-value:hover { color: var(--accent); }
+
+    .cta-btn {
+      display: inline-block;
+      margin-top: 3rem;
+      padding: 1.2rem 3rem;
+      border: 0.5px solid rgba(200,184,154,0.4);
+      color: var(--white);
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      transition: background 0.4s, color 0.4s, border-color 0.4s;
+    }
+
+    .cta-btn:hover {
+      background: var(--accent);
+      color: var(--black);
+      border-color: var(--accent);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 3rem 4vw;
+      border-top: 0.5px solid rgba(200,184,154,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-name {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      color: var(--gray);
+      text-transform: uppercase;
+    }
+
+    .footer-copy {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      color: rgba(154,149,137,0.5);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.9s cubic-bezier(0.25,0.46,0.45,0.94), transform 0.9s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      #about { grid-template-columns: 1fr; }
+      .about-visual { display: none; }
+      .works-grid { grid-template-columns: 1fr 1fr; }
+      .work-item { grid-column: span 1 !important; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service-item { border-right: none; border-bottom: 0.5px solid rgba(200,184,154,0.1); padding: 2rem 0; }
+      .service-item:last-child { padding-left: 0; }
+      .service-item:nth-child(2) { padding-left: 0; }
+      #contact { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#hero">Arvin</a>
+    <ul class="nav-links">
+      <li><a href="#about">關於</a></li>
+      <li><a href="#works">作品</a></li>
+      <li><a href="#services">服務</a></li>
+      <li><a href="#contact">聯繫</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid-line"></div>
+    <p class="hero-eyebrow">攝影師 &amp; 影像創作者</p>
+    <h1>Arvin<br><em>阿明哥</em></h1>
+    <p class="hero-sub">用光影述說故事，<br>讓每一幀成為永恆。</p>
+    <span class="hero-scroll">Scroll</span>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-text reveal">
+      <p class="about-label">About</p>
+      <h2>用鏡頭<em style="font-style:italic;color:var(--accent)">捕捉</em><br>世界的詩意</h2>
+      <p>我是 Arvin，一位專注於影像創作的攝影師。從人文紀實到商業攝影，我相信每一張照片背後都有一個值得被看見的故事。</p>
+      <p>十餘年的拍攝經驗讓我學會以最安靜的姿態，記錄最真實的瞬間。</p>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-num">10<span style="font-size:1rem">+</span></div>
+          <div class="stat-label">年攝影經驗</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">500<span style="font-size:1rem">+</span></div>
+          <div class="stat-label">完成專案</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">30<span style="font-size:1rem">+</span></div>
+          <div class="stat-label">品牌合作</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">15<span style="font-size:1rem">+</span></div>
+          <div class="stat-label">展覽參與</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual reveal">
+      <div class="about-frame">
+        <div class="about-placeholder">
+          <span>◎</span>
+          在此放置你的<br>個人照片
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKS -->
+  <section id="works">
+    <div class="section-header reveal">
+      <h2>精選作品</h2>
+      <span class="section-label">Selected Works</span>
+    </div>
+    <div class="works-grid">
+      <div class="work-item reveal">
+        <div class="work-thumb">
+          <div class="work-thumb-inner">
+            <div class="work-thumb-placeholder">01 — 城市光影</div>
+          </div>
+        </div>
+        <div class="work-meta">
+          <div class="work-title">城市光影系列</div>
+          <div class="work-cat">街頭攝影 · 2024</div>
+        </div>
+      </div>
+      <div class="work-item reveal">
+        <div class="work-thumb">
+          <div class="work-thumb-inner">
+            <div class="work-thumb-placeholder">02 — 夜晚</div>
+          </div>
+        </div>
+        <div class="work-meta">
+          <div class="work-title">夜晚的呼吸</div>
+          <div class="work-cat">風景攝影 · 2024</div>
+        </div>
+      </div>
+      <div class="work-item reveal">
+        <div class="work-thumb">
+          <div class="work-thumb-inner">
+            <div class="work-thumb-placeholder">03 — 人像</div>
+          </div>
+        </div>
+        <div class="work-meta">
+          <div class="work-title">人物肖像</div>
+          <div class="work-cat">人像攝影 · 2023</div>
+        </div>
+      </div>
+      <div class="work-item reveal">
+        <div class="work-thumb">
+          <div class="work-thumb-inner">
+            <div class="work-thumb-placeholder">04 — 商業形象</div>
+          </div>
+        </div>
+        <div class="work-meta">
+          <div class="work-title">品牌形象紀錄</div>
+          <div class="work-cat">商業攝影 · 2023</div>
+        </div>
+      </div>
+      <div class="work-item reveal">
+        <div class="work-thumb">
+          <div class="work-thumb-inner">
+            <div class="work-thumb-placeholder">05 — 紀實</div>
+          </div>
+        </div>
+        <div class="work-meta">
+          <div class="work-title">島嶼紀實</div>
+          <div class="work-cat">紀錄攝影 · 2023</div>
+        </div>
+      </div>
+      <div class="work-item reveal">
+        <div class="work-thumb">
+          <div class="work-thumb-inner">
+            <div class="work-thumb-placeholder">06 — 婚禮</div>
+          </div>
+        </div>
+        <div class="work-meta">
+          <div class="work-title">婚禮影像</div>
+          <div class="work-cat">婚禮攝影 · 2022</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="services-inner">
+      <div class="section-header reveal">
+        <h2>服務項目</h2>
+        <span class="section-label">Services</span>
+      </div>
+      <div class="services-grid">
+        <div class="service-item reveal">
+          <div class="service-num">— 01</div>
+          <div class="service-name">商業攝影</div>
+          <div class="service-desc">品牌形象、產品拍攝、企業宣傳影像。以精準的視覺語言，傳遞你的品牌核心價值。</div>
+        </div>
+        <div class="service-item reveal">
+          <div class="service-num">— 02</div>
+          <div class="service-name">人像 &amp; 婚禮</div>
+          <div class="service-desc">個人寫真、婚紗、婚禮紀錄。捕捉人生重要時刻，留下最真實、最動人的畫面。</div>
+        </div>
+        <div class="service-item reveal">
+          <div class="service-num">— 03</div>
+          <div class="service-name">影像創作</div>
+          <div class="service-desc">藝術創作、紀實攝影、展覽合作。用鏡頭探索世界，傳達獨特的視覺觀點與故事。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-left reveal">
+      <p class="about-label">Contact</p>
+      <h2>讓我們<br>一起<em>創作</em></h2>
+      <p>如果你有任何拍攝計畫或想法，歡迎與我聯繫。我很期待聽到你的故事。</p>
+      <a class="cta-btn" href="mailto:arvin@example.com">傳送訊息</a>
+    </div>
+    <div class="contact-right reveal">
+      <div class="contact-item">
+        <span class="contact-label">Email</span>
+        <a class="contact-value" href="mailto:arvin@example.com">arvin@example.com</a>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">Instagram</span>
+        <a class="contact-value" href="#">@arvin.photo</a>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">LINE</span>
+        <a class="contact-value" href="#">@arvin_photo</a>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">Location</span>
+        <span class="contact-value">台灣 · 台北</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-name">Arvin — 阿明哥</span>
+    <span class="footer-copy">&copy; 2025 All rights reserved.</span>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
